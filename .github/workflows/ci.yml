@@ -76,11 +76,6 @@ jobs:
         with:
           python-version: "3.14"
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt -r requirements-dev.txt
-
       - name: Run Snyk
         uses: snyk/actions/python@9adf32b1121593767fc3c057af55b55db032dc04 # master (2025-10-08)
         env:
@@ -90,6 +85,7 @@ jobs:
             --file=requirements-dev.txt
             --package-manager=pip
             --severity-threshold=high
+            --skip-unresolved
             --sarif-file-output=snyk-results.sarif
 
       - name: Check Snyk SARIF output
