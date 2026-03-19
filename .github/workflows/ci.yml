@@ -82,7 +82,7 @@ jobs:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
           args: >-
-            --file=requirements.txt
+            --file=requirements-dev.txt
             --package-manager=pip
             --severity-threshold=high
             --sarif-file-output=snyk-results.sarif
